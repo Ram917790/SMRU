@@ -10,7 +10,7 @@ import sekharImg from "../assets/sekhar.jpg";
 export const leaders = [
   {
     slug: "vice-chancellor",
-    name: "Prof. [Full Name]",
+    name: "Lt Gen Pradeep Chandran Nair, PVSM, AVSM, YSM (Retd.)",
     role: "Vice Chancellor",
     image: vcImg,
     tenure: "2024 – Present",

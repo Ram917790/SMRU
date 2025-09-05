@@ -1,23 +1,24 @@
 // App.jsx
-import React, { useState, createContext } from "react";
+import React, { useState, createContext, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Footer from "./components/Footer.jsx";
 
-import Home from "./pages/Home.jsx";
-import About from "./pages/About.jsx";
-import Admissions from "./pages/Admissions.jsx";
-import Careers from "./pages/Careers.jsx";
-import Contact from "./pages/Contact.jsx";
+// Route-level code splitting
+const Home = React.lazy(() => import("./pages/Home.jsx"));
+const About = React.lazy(() => import("./pages/About.jsx"));
+const Admissions = React.lazy(() => import("./pages/Admissions.jsx"));
+const Careers = React.lazy(() => import("./pages/Careers.jsx"));
+const Contact = React.lazy(() => import("./pages/Contact.jsx"));
 
-import Schools from "./pages/Schools.jsx";
-import School from "./pages/School.jsx";          // ✅ changed to point to the new School.jsx file
-import Department from "./pages/Department.jsx";
-import Program from "./pages/Program.jsx";
+const Schools = React.lazy(() => import("./pages/Schools.jsx"));
+const School = React.lazy(() => import("./pages/School.jsx"));
+const Department = React.lazy(() => import("./pages/Department.jsx"));
+const Program = React.lazy(() => import("./pages/Program.jsx"));
 
-import LeaderProfile from "./pages/LeaderProfile.jsx";
+const LeaderProfile = React.lazy(() => import("./pages/LeaderProfile.jsx"));
 import { FaWhatsapp } from "react-icons/fa";
 
 export const ApplyModalContext = createContext({ openApplyModal: () => {} });
@@ -32,6 +33,17 @@ const AlertModal = ({ message, onClose }) => (
       >
         OK
       </button>
+    </div>
+  </div>
+);
+
+const RouteFallback = () => (
+  <div className="min-h-[40vh] grid place-items-center py-16">
+    <div className="flex items-center gap-3 text-[#0d315c]">
+      <span className="inline-block h-3 w-3 rounded-full bg-[#0d315c] animate-pulse"></span>
+      <span className="inline-block h-3 w-3 rounded-full bg-[#0d315c]/80 animate-pulse [animation-delay:.12s]"></span>
+      <span className="inline-block h-3 w-3 rounded-full bg-[#0d315c]/60 animate-pulse [animation-delay:.24s]"></span>
+      <span className="ml-3 font-semibold">Loading...</span>
     </div>
   </div>
 );
@@ -129,25 +141,27 @@ export default function App() {
         <ScrollToTop />
 
         <main className="pt-[70px] sm:pt-[90px]">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/leadership/all" element={<About />} />
-            <Route path="/leadership/:slug" element={<LeaderProfile />} />
-            <Route path="/admissions" element={<Admissions />} />
-            <Route path="/careers" element={<Careers />} />
-            <Route path="/contact" element={<Contact />} />
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/leadership/all" element={<About />} />
+              <Route path="/leadership/:slug" element={<LeaderProfile />} />
+              <Route path="/admissions" element={<Admissions />} />
+              <Route path="/careers" element={<Careers />} />
+              <Route path="/contact" element={<Contact />} />
 
-            {/* Schools hierarchy */}
-            <Route path="/schools" element={<Schools />} />                 {/* List all schools */}
-            <Route path="/schools/:schoolSlug" element={<School />} />      {/* School → Departments */}
-            <Route path="/schools/:schoolSlug/:deptSlug" element={<Department />} /> {/* Department → Programs */}
-            <Route path="/schools/:schoolSlug/:deptSlug/:programSlug" element={<Program />} /> {/* Program detail */}
+              {/* Schools hierarchy */}
+              <Route path="/schools" element={<Schools />} />
+              <Route path="/schools/:schoolSlug" element={<School />} />
+              <Route path="/schools/:schoolSlug/:deptSlug" element={<Department />} />
+              <Route path="/schools/:schoolSlug/:deptSlug/:programSlug" element={<Program />} />
 
-            <Route path="/departments" element={<Navigate to="/schools" replace />} />
-            <Route path="/departments/:id" element={<Navigate to="/schools" replace />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+              <Route path="/departments" element={<Navigate to="/schools" replace />} />
+              <Route path="/departments/:id" element={<Navigate to="/schools" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </main>
 
         {/* Enquire Now */}

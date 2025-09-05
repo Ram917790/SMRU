@@ -49,6 +49,7 @@ function LeaderCard({ person, to }) {
             onError={onImgError}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             loading="lazy"
+            decoding="async"
           />
         </div>
       </div>
@@ -104,7 +105,7 @@ function LeadershipSection({ data, initial }) {
   if (!sections.length) return null;
 
   return (
-    <section className="py-16 bg-white" id="leadership">
+    <section className="py-16 bg-white cv-auto" id="leadership">
       <div className="container max-w-screen-xl mx-auto px-4">
         <header className="text-center mb-10" data-reveal="fade-up">
           <h2 className="text-3xl font-extrabold text-[#0d315c] tracking-tight">Leadership</h2>
@@ -240,7 +241,7 @@ export default function About() {
   return (
     <>
       {/* HERO */}
-      <section className="relative w-full min-h-[48vh] bg-[radial-gradient(1200px_600px_at_15%_10%,rgba(255,255,255,0.12)_0,transparent_60%),linear-gradient(135deg,#0d315c_0%,#0b3a7a_50%,#019e6e_100%)]">
+      <section className="relative w-full min-h-[48vh] bg-[radial-gradient(1200px_600px_at_15%_10%,rgba(255,255,255,0.12)_0,transparent_60%),linear-gradient(135deg,#0d315c_0%,#0b3a7a_50%,#019e6e_100%)] cv-auto">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2244%22 viewBox=%220 0 40 40%22><path fill=%22%23ffffff14%22 d=%22M0 39h40v1H0zM0 0h1v40H0z%22/></svg>')] opacity-[0.06]" />
         <div className="container max-w-screen-xl mx-auto px-4 pt-28 md:pt-32 pb-14 flex flex-col items-center justify-center text-center">
           <h1 className="text-white text-4xl md:text-5xl font-extrabold tracking-tight drop-shadow-[0_3px_12px_rgba(0,0,0,0.35)]" data-reveal="fade-up">
@@ -257,7 +258,7 @@ export default function About() {
       </section>
 
       {/* 1) WHO WE ARE (moved first) */}
-      <section className="py-16 bg-slate-50">
+      <section className="py-16 bg-slate-50 cv-auto">
         <div className="container max-w-screen-xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <div className="flex items-center gap-3" data-reveal="fade-up">
@@ -280,13 +281,14 @@ export default function About() {
               alt="SMRU campus"
               className="w-full max-w-[520px] rounded-2xl shadow-[0_12px_34px_rgba(13,49,92,0.18)] ring-1 ring-slate-200"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
       </section>
 
       {/* 2) About the Society & Establishment + Core Objectives */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white cv-auto">
         <div className="container max-w-screen-xl mx-auto px-4">
           <div className="flex items-center gap-3" data-reveal="fade-up">
             <span className="h-6 w-1.5 rounded-full bg-[#ffaf3a]" />
@@ -335,7 +337,7 @@ export default function About() {
       </section>
 
       {/* VISION / MISSION */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white cv-auto">
         <div className="container max-w-screen-xl mx-auto px-4 grid md:grid-cols-2 gap-6">
           <article
             className="rounded-2xl border-t-4 border-[#0d315c] bg-white p-8 text-center shadow-sm ring-1 ring-slate-200/60"
@@ -362,7 +364,7 @@ export default function About() {
       </section>
 
       {/* CORE VALUES */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white cv-auto">
         <div className="container max-w-screen-xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-extrabold text-[#0d315c]" data-reveal="fade-up">Our Core Values</h2>
           <p className="mt-3 text-slate-600" data-reveal="fade-up" style={{ "--delay": "0.08s" }}>
@@ -391,7 +393,7 @@ export default function About() {
       </section>
 
       {/* JOURNEY (unchanged) */}
-      <section className="py-16 bg-slate-50">
+      <section className="py-16 bg-slate-50 cv-auto">
         <div className="container max-w-screen-xl mx-auto px-4">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-extrabold text-[#0d315c]" data-reveal="fade-up">Our Journey</h2>
@@ -442,7 +444,7 @@ export default function About() {
       </section>
 
       {/* FEATURED STRIP — Leading a legacy of transformative impact */}
-      <section className="py-12 bg-white" id="legacy">
+      <section className="py-12 bg-white cv-auto" id="legacy">
         <div className="container max-w-screen-xl mx-auto px-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0d315c]" data-reveal="fade-up">

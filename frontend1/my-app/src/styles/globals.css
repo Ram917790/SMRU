@@ -9,6 +9,15 @@
   body {
     @apply font-poppins bg-lightGray text-darkGray m-0 leading-relaxed overflow-x-hidden w-full;
   }
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 /* =====================
@@ -83,5 +92,15 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  /* Paint optimization */
+  .will-transform {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+  /* Content visibility for long pages */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 500px;
   }
 }
